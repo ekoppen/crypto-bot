@@ -1,0 +1,18 @@
+{
+  "keywords": [
+    "torch",
+    "pytorch"
+  ],
+
+  "ports": [
+    8000,
+    7860
+  ],
+
+  "cpu_training_threshold": 250,
+
+  "ignored_ips": [
+    "127.0.0.1",
+    "::1"
+  ]
+}
