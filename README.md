@@ -1,50 +1,50 @@
-# Smart PyTorch Monitor voor macOS
+# Smart PyTorch Monitor for macOS
 
-Een slimme menubalk-monitor voor macOS waarmee je kunt zien wanneer AI-processen actief zijn op je machine.
+A smart macOS menu bar monitor that shows when AI processes are active on your machine.
 
-Ondersteunt onder andere:
+Supports among others:
 
 - PyTorch
 - Ollama
 - FastAPI / Uvicorn
 - ComfyUI
 - Jupyter
-- custom AI-services
+- Custom AI services
 
 Features:
 
-- Menubalk indicator
-- Detectie van remote clients
-- CPU/RAM monitoring
-- macOS notificaties
-- Configuratie via JSON
-- Realtime procesdetectie
+- Menu bar indicator
+- Remote client detection
+- CPU / RAM monitoring
+- macOS notifications
+- JSON-based configuration
+- Real-time process detection
 
 ---
 
-# Menubalk status
+# Menu bar status
 
-| Status | Betekenis |
+| Status | Meaning |
 |---|---|
-| ⚪ | Geen actieve processen |
-| 🟠 | Lokale inference / lichte activiteit |
-| 🌐 | Remote client verbonden |
-| 🔴 | Zware training / hoge CPU load |
+| ⚪ | No active processes |
+| 🟠 | Local inference / light activity |
+| 🌐 | Remote client connected |
+| 🔴 | Heavy training / high CPU load |
 
 ---
 
-# Installatie
+# Installation
 
-## 1. Maak projectmap
+## 1. Clone the repo
 
 ```bash
-mkdir pytorch_monitor
-cd pytorch_monitor
+git clone https://github.com/ekoppen/pytorch-monitor.git
+cd pytorch-monitor
 ```
 
 ---
 
-## 2. Maak virtual environment
+## 2. Create a virtual environment
 
 ```bash
 python3 -m venv .venv
@@ -53,16 +53,16 @@ source .venv/bin/activate
 
 ---
 
-## 3. Installeer dependencies
+## 3. Install dependencies
 
-Gebruik altijd:
+Always use:
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install rumps psutil
+python -m pip install -r requirements.txt
 ```
 
-Niet:
+Not:
 
 ```bash
 pip install ...
@@ -71,25 +71,21 @@ pip3 install ...
 
 ---
 
-## 4. Start monitor
+## 4. Start the monitor
 
 ```bash
 python smart_pytorch_monitor.py
 ```
 
-Je krijgt nu een indicator in de macOS menubalk.
+You will now see an indicator in the macOS menu bar.
 
 ---
 
-# Configuratie
+# Configuration
 
-Maak een bestand:
+The repo ships with a default `monitor_config.json`. Edit it to match your setup.
 
-```text
-monitor_config.json
-```
-
-Voorbeeld:
+Example:
 
 ```json
 {
@@ -114,9 +110,9 @@ Voorbeeld:
 
 ---
 
-# Alleen specifieke services monitoren
+# Monitor only specific services
 
-## Alleen PyTorch
+## PyTorch only
 
 ```json
 {
@@ -129,7 +125,7 @@ Voorbeeld:
 
 ---
 
-## Alleen Ollama
+## Ollama only
 
 ```json
 {
@@ -142,7 +138,7 @@ Voorbeeld:
 
 ---
 
-## Alleen ComfyUI
+## ComfyUI only
 
 ```json
 {
@@ -155,7 +151,7 @@ Voorbeeld:
 
 ---
 
-## Alleen FastAPI / Uvicorn
+## FastAPI / Uvicorn only
 
 ```json
 {
@@ -168,9 +164,9 @@ Voorbeeld:
 
 ---
 
-# Config integreren in het script
+# How the configuration is loaded
 
-Voeg bovenin toe:
+At the top of the script:
 
 ```python
 import json
@@ -189,15 +185,9 @@ IGNORED_IPS = CONFIG["ignored_ips"]
 
 ---
 
-# Slimmere procesfiltering
+# Process filtering logic
 
-Vervang:
-
-```python
-return any(k in cmd for k in KEYWORDS)
-```
-
-Door:
+A process is considered relevant when either its command line matches a keyword or it listens on a monitored port:
 
 ```python
 keyword_match = any(k in cmd for k in KEYWORDS)
@@ -217,15 +207,9 @@ return keyword_match or port_match
 
 ---
 
-# CPU threshold configureerbaar maken
+# Configurable CPU threshold
 
-Vervang:
-
-```python
-if total_cpu > 250:
-```
-
-Door:
+The CPU threshold that flips the indicator to 🔴 is read from the config:
 
 ```python
 if total_cpu > CPU_THRESHOLD:
@@ -233,26 +217,26 @@ if total_cpu > CPU_THRESHOLD:
 
 ---
 
-# Mogelijke uitbreidingen
+# Possible extensions
 
 - Apple Silicon GPU monitoring
-- Logging naar bestand
-- SQLite historie
-- Grafieken
-- Slack / Discord notificaties
-- Whitelist van vertrouwde IPs
-- Auto-start bij login
-- Per-service iconen
+- File-based logging
+- SQLite history
+- Charts
+- Slack / Discord notifications
+- Whitelist of trusted IPs
+- Auto-start at login
+- Per-service icons
 - Process kill buttons
-- Realtime throughput monitoring
+- Real-time throughput monitoring
 - YAML configs
-- GUI instellingen
+- Settings GUI
 
 ---
 
 # Tips
 
-## Controleer actieve Python-processen
+## Check active Python processes
 
 ```bash
 ps aux | grep python
@@ -260,7 +244,7 @@ ps aux | grep python
 
 ---
 
-## Controleer netwerkverbindingen
+## Check network connections
 
 ```bash
 lsof -i -P | grep python
@@ -268,13 +252,13 @@ lsof -i -P | grep python
 
 ---
 
-## Bekijk CPU usage live
+## Watch CPU usage live
 
 ```bash
 top
 ```
 
-Of:
+Or:
 
 ```bash
 htop
@@ -282,17 +266,17 @@ htop
 
 ---
 
-# Mogelijke problemen
+# Common issues
 
 ## "externally-managed-environment"
 
-Gebruik:
+Use:
 
 ```bash
 python -m pip install ...
 ```
 
-in plaats van:
+instead of:
 
 ```bash
 pip install ...
@@ -302,22 +286,21 @@ pip install ...
 
 ## "pip not found"
 
-Gebruik:
+Use:
 
 ```bash
 python -m pip
 ```
 
-Dat werkt ook wanneer er geen `pip` executable aanwezig is.
+This works even when no `pip` executable is on your `PATH`.
 
 ---
 
-# Aanbevolen volgende stap
+# Suggested next steps
 
-Het project kan later eenvoudig omgezet worden naar:
+The project can later be evolved into:
 
-- native Swift menubalk app
-- launchd background service
-- volledige AI observability dashboard
-- remote cluster monitor
-
+- A native Swift menu bar app
+- A `launchd` background service
+- A full AI observability dashboard
+- A remote cluster monitor
