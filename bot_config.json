@@ -1,0 +1,13 @@
+{
+  "initial_balance": 100.0,
+  "trading_pairs": ["BTCUSDT", "ETHUSDT"],
+  "strategy": "rsi",
+  "interval": "1h",
+  "rsi_period": 14,
+  "rsi_oversold": 30,
+  "rsi_overbought": 70,
+  "sma_fast": 20,
+  "sma_slow": 50,
+  "trade_amount_pct": 0.25,
+  "check_interval_minutes": 60
+}
